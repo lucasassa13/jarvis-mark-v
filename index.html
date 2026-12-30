@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020812">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<title>J.A.R.V.I.S. MARK V</title>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <div class="brand"><span class="status-dot"></span><div><strong>J.A.R.V.I.S.</strong><small>MARK V · PERSONAL ASSISTANT</small></div></div>
+  <div class="top-actions"><span id="clock">--:--</span><button id="speakToggle" class="quiet" aria-label="Attiva o disattiva voce">VOCE: ON</button></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">SISTEMA OPERATIVO PERSONALE</p><h1>Buongiorno.</h1><p class="sub">Tutti i sistemi locali sono pronti. In attesa di un comando.</p>
+  <div class="system-line"><span class="pulse"></span><span id="systemState">CORE ONLINE · MODALITÀ LOCALE</span></div></div>
+  <div class="reactor-wrap"><div class="reactor-halo"></div><div class="reactor"><img src="icon-512.png" alt="Reattore J.A.R.V.I.S."><div class="reactor-label">J.A.R.V.I.S.</div></div></div>
+</section>
+<section class="command-panel">
+  <label for="command">CENTRO COMANDI</label>
+  <div class="command-row"><input id="command" autocomplete="off" placeholder="Scriva un comando…"><button id="runCommand">ESEGUI</button><button id="voiceCommand" class="outline" title="Dettatura">MIC</button></div>
+  <p class="hint">Esempi: “che ore sono”, “aggiungi promemoria comprare quaderno”, “apri agenda”. Le modifiche richiedono conferma.</p>
+  <div id="response" class="response" aria-live="polite">In attesa di istruzioni.</div>
+</section>
+<section class="integrations tile">
+  <div class="section-head compact"><div><p class="eyebrow">CONNESSIONI ESTERNE</p><h2>Centro integrazioni</h2></div><span class="module-count">STATO CONNESSIONI</span></div>
+  <div class="integration-grid">
+    <article class="integration-card"><h3>Meteo</h3><p>Previsioni reali tramite Open-Meteo. Nessuna chiave API richiesta per uso non commerciale.</p><div class="integration-actions"><input id="weatherCity" value="" aria-label="Città per il meteo" placeholder="Città"><button id="weatherButton">CONSULTA</button></div><div id="weatherResult" class="integration-result" aria-live="polite">In attesa della richiesta meteo.</div><small>Fonte: Open-Meteo</small></article>
+    <article class="integration-card"><h3>Siri / Comandi Rapidi</h3><p>La PWA non può installare da sola un comando Siri. Crea un Comando Rapido che apra l'indirizzo di J.A.R.V.I.S.</p><ol><li>Apri Comandi Rapidi.</li><li>Crea un comando chiamato <b>Apri J.A.R.V.I.S.</b></li><li>Aggiungi l'azione <b>Apri URL</b> con l'indirizzo GitHub Pages.</li><li>Salva e dì: “Ehi Siri, Apri J.A.R.V.I.S.”</li></ol><button id="siriButton" class="outline">APRI COMANDI RAPIDI</button></article>
+    <article class="integration-card"><h3>Gmail</h3><p>Non ancora autenticato. Richiede un progetto Google Cloud, Gmail API e consenso OAuth.</p><span class="connection-state">DA CONFIGURARE · ACCESSO NON ATTIVO</span><button data-service="gmail">ISTRUZIONI GMAIL</button></article>
+    <article class="integration-card"><h3>Google Calendar</h3><p>Non ancora autenticato. Richiede Google Calendar API e consenso OAuth.</p><span class="connection-state">DA CONFIGURARE · ACCESSO NON ATTIVO</span><button data-service="calendar">ISTRUZIONI CALENDARIO</button></article>
+    <article class="integration-card"><h3>Spotify</h3><p>Non ancora autenticato. Richiede un'app Spotify Developer e OAuth PKCE; alcune funzioni dipendono dal tipo di account.</p><span class="connection-state">DA CONFIGURARE · ACCESSO NON ATTIVO</span><button data-service="spotify">ISTRUZIONI SPOTIFY</button></article>
+    <article class="integration-card"><h3>Smart Home</h3><p>Predisposizione per Home Assistant. Serve un'istanza configurata e un collegamento sicuro.</p><span class="connection-state">DA CONFIGURARE · ACCESSO NON ATTIVO</span><button data-service="home">ISTRUZIONI SMART HOME</button></article>
+  </div>
+  <p class="privacy-note">Gmail, Calendar, Spotify e Smart Home non sono ancora collegati. Non inserire password, token o chiavi segrete in questa pagina o nei file pubblici di GitHub.</p>
+</section>
+<section class="section-head"><div><p class="eyebrow">CONTROL ROOM</p><h2>Moduli di sistema</h2></div><div class="module-count">45 MODULI</div></section>
+<nav id="filters" class="filters"><button class="filter active" data-filter="Tutti">Tutti</button><button class="filter" data-filter="Intelligenza">Intelligenza</button><button class="filter" data-filter="Produttività">Produttività</button><button class="filter" data-filter="Voce e visione">Voce e visione</button><button class="filter" data-filter="Dispositivo">Dispositivo</button><button class="filter" data-filter="Sicurezza">Sicurezza</button></nav>
+<section id="modules" class="modules"></section>
+<section class="workspace">
+  <div class="section-head"><div><p class="eyebrow">MEMORIA LOCALE</p><h2>Agenda e note</h2></div></div>
+  <div class="work-grid">
+    <article class="tile"><h3>Promemoria</h3><div class="add-row"><input id="reminderInput" placeholder="Nuovo promemoria"><button id="addReminder">AGGIUNGI</button></div><ul id="reminders"></ul></article>
+    <article class="tile"><h3>Memoria</h3><div class="add-row"><input id="memoryInput" placeholder="Nota da ricordare"><button id="addMemory">SALVA</button></div><ul id="memories"></ul></article>
+  </div>
+  <p class="privacy-note">I dati di questa demo restano nel browser su questo dispositivo. Non sono sincronizzati né cifrati: non inserire password, dati sanitari o altre informazioni sensibili.</p>
+</section>
+<section class="security tile"><div><p class="eyebrow">SECURITY CENTER</p><h2>Autorizzazione esplicita</h2><p>J.A.R.V.I.S. chiede conferma prima di ogni modifica locale o apertura di un servizio esterno.</p></div><div class="security-status"><span class="pulse"></span> CONFERMA SEMPRE ATTIVA</div></section>
+</main>
+<footer>J.A.R.V.I.S. MARK V <span>·</span> BUILD LOCALE · PRIVACY FIRST</footer>
+<div id="confirmLayer" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal-card"><p class="eyebrow">RICHIESTA DI AUTORIZZAZIONE</p><h2 id="confirmTitle">Conferma operazione</h2><p id="confirmText"></p><div class="modal-actions"><button id="cancelAction" class="outline">ANNULLA</button><button id="approveAction">CONFERMA</button></div></div></div>
+<script src="app.js"></script>
+</body></html>
